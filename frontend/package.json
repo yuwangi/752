@@ -1,0 +1,22 @@
+{
+  "name": "speech-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --port 3752",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "element-ui": "^2.15.14",
+    "vue": "^2.7.15",
+    "vue-router": "^3.6.5",
+    "vue-template-compiler": "^2.7.15"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "^2.3.1",
+    "sass": "^1.69.5",
+    "vite": "^5.0.0"
+  }
+}

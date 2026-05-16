@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: speech_db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: speech_platform
+    volumes:
+      - ./backend/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    restart: always
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      timeout: 20s
+      retries: 10
+    networks:
+      - speech-net
+
+  backend:
+    build: 
+      context: ./backend
+    container_name: speech_backend
+    ports:
+      - "8752:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/speech_platform?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - speech-net
+    restart: always
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: speech_frontend
+    ports:
+      - "3752:80"
+    depends_on:
+      - backend
+    networks:
+      - speech-net
+    restart: always
+
+networks:
+  speech-net:
+    driver: bridge
+
+volumes:
+  db_data:
